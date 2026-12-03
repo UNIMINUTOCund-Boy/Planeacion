@@ -519,7 +519,7 @@ DATA.forEach(e=>{
   e.long=e.span>LONG;
 });
 
-const S={view:"mes",m:0,q:"",lv:new Set(),pr:new Set(),ar:new Set(),ce:new Set()};
+const S={view:"anio",m:0,q:"",lv:new Set(),pr:new Set(),ar:new Set(),ce:new Set()};
 const GROUPS={lv:"lv",pr:"p",ar:"ar",ce:"ce"};
 function match(e,skip){
   if(S.q&&!e.hay.includes(norm(S.q)))return false;
@@ -773,6 +773,10 @@ function copyAgenda(){
 /* mascota */
 let tipI=0;
 function tips(){
+  if(S.view==="anio"){
+    const mx=MES.map((_,m)=>[inMonth(m).length,m]).sort((a,b)=>b[0]-a[0])[0];
+    return [`En 2027 hay ${F.length} actividades. Toca un mes para abrirlo.`,(()=>{const t=MES.filter((_,m)=>inMonth(m).length===mx[0]).map(s=>s.toLowerCase());return `${t.length>1?"Los meses más cargados son ":"El mes más cargado es "}${t.join(" y ")}, con ${mx[0]} actividades${t.length>1?" cada uno":""}.`})(),`${F.filter(e=>e.lv==="Estratégico").length} son estratégicas. Filtra por área o centro a la izquierda.`];
+  }
   const l=inMonth(S.m),imp=l.filter(e=>e.p==="Importante").length,est=l.filter(e=>e.lv==="Estratégico").length;
   const nxt=l.filter(e=>e.s).sort((a,b)=>a.s.localeCompare(b.s)||a.tm-b.tm)[0];
   const t=[`En ${MES[S.m].toLowerCase()} hay ${l.length} actividad${l.length===1?"":"es"}. ¡Vamos con todo!`,
